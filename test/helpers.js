@@ -16,10 +16,14 @@ const toStop = new WeakMap();
 /** Writes files into a fresh folder and removes it after the test. */
 export function project(t, files = {}, { git = true, name = 'ışık klasörü' } = {}) {
   const base = mkdtempSync(path.join(tmpdir(), 'whatsleft-test-'));
-  t.after(() => {
+  t.after(async () => {
     // Windows can't remove the folder that a process runs in, so the processes go first
     for (const pid of toStop.get(t) ?? []) try { process.kill(pid, 'SIGKILL'); } catch { /* gone */ }
-    rmSync(base, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+    // It takes a moment until Windows lets go of the folder, and maxRetries doesn't cover that in Node 20 and 22
+    for (let left = 100; ; left--) {
+      try { return rmSync(base, { recursive: true, force: true }); } catch (e) { if (!left) throw e; }
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
   });
   const dir = path.join(base, name);
   mkdirSync(dir);
@@ -57,7 +61,8 @@ export function cli(dir, options, command, { env = {}, input = '' } = {}) {
   return new Promise((resolve) => {
     const child = execFile(process.execPath, [BIN, ...options, ...words], {
       cwd: dir, encoding: 'utf8', timeout: 100000,
-      env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '', GITHUB_STEP_SUMMARY: '', ...tempVars(dir), ...env },
+      // Node 20 warns when both color variables are set, even to nothing
+      env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: undefined, GITHUB_STEP_SUMMARY: '', ...tempVars(dir), ...env },
     }, (e, out, err) => resolve({ code: e ? e.code : 0, out, err }));
     child.stdin.on('error', () => {}).end(input);
   });
