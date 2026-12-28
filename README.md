@@ -8,8 +8,6 @@ What did that command leave behind? Processes, open ports, temp files, changed f
 npx whatsleft npm test
 ```
 
-> Not on npm yet. Until then, run it from GitHub: `npx github:Maliplt/whatsleft npm test`.
-
 ![whatsleft finds a server that still runs, a changed fixture, a new file and a temp folder](assets/demo.svg)
 
 This is real output from the small demo project in [`scripts/demo.js`](scripts/demo.js). No config, no dependencies, no root rights.
