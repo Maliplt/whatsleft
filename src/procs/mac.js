@@ -15,7 +15,10 @@ export function parsePs(text) {
     if (!m || m[3].startsWith('Z')) continue;
     const start = m[4].replace(/\s+/g, ' ');
     const cmd = m[5].trim();
-    out.push({ pid: Number(m[1]), ppid: Number(m[2]), start, startMs: Date.parse(start), name: cmd.split(' ')[0].split('/').pop() ?? '', cmd });
+    const row = { pid: Number(m[1]), ppid: Number(m[2]), start, startMs: Date.parse(start) };
+    // While a process ends, its command line is gone already and ps prints "(node)". Don't let that replace what we saw before.
+    const ending = /^\(([^()]+)\)$/.exec(cmd);
+    out.push(ending ? { ...row, name: ending[1], cmd: '' } : { ...row, name: cmd.split(' ')[0].split('/').pop() ?? '', cmd });
   }
   return out;
 }

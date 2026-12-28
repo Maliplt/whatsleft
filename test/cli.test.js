@@ -111,7 +111,7 @@ for (const [title, depth, env] of /** @type {const} */ ([
     assert.equal(servers.length, 1, JSON.stringify(report.processes));
     if (!nameless || servers[0].ports.length) assert.match(servers[0].ports[0], /^127\.0\.0\.1:\d+$/);
     assert.ok(alive(servers[0].pid));
-    if (!nameless) assert.match(servers[0].startedBy ?? '', /leak\.js$/);
+    if (!nameless) assert.match(servers[0].startedBy ?? '', /leak\.js$/, JSON.stringify(report.processes));
   });
 }
 

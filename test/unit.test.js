@@ -81,6 +81,8 @@ test('ps and lsof on macOS', () => {
   const got = parsePs(ps);
   assert.deepEqual(got.map((p) => [p.pid, p.ppid, p.name, p.cmd]), [[1, 0, 'launchd', '/sbin/launchd'], [812, 1, 'node', 'node server.js --name "a b"']]);
   assert.ok(got[1].startMs > 0);
+  const [ending] = parsePs('  812     1 ?Es  Thu Dec 24 10:15:30 2026     (node)');
+  assert.deepEqual([ending.name, ending.cmd], ['node', ''], 'the command line is gone while it ends');
   assert.deepEqual([...parseMarked('  812 node server.js TERM=xterm WHATSLEFT_ID=aa.bb PATH=/bin\n  900 node x WHATSLEFT_ID=cc\n', 'bb')], [812]);
   assert.deepEqual([...parseLsof('p812\nf21\nn127.0.0.1:4873\nf22\nn[::1]:4873\np900\nf3\nn*:3000\n')], [[812, ['127.0.0.1:4873', '[::1]:4873']], [900, ['*:3000']]]);
 });
