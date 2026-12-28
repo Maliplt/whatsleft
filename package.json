@@ -1,0 +1,54 @@
+{
+  "name": "whatsleft",
+  "version": "0.1.0",
+  "description": "What did that command leave behind? Finds the processes, open ports, temp files and changed files that are still there after your tests.",
+  "type": "module",
+  "bin": {
+    "whatsleft": "bin/whatsleft.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "bin",
+    "src",
+    "index.d.ts",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.js test/unit.test.js",
+    "demo": "node scripts/demo.js"
+  },
+  "keywords": [
+    "leftovers",
+    "leak",
+    "test",
+    "orphan",
+    "process",
+    "port",
+    "tmp",
+    "temp-files",
+    "cleanup",
+    "flaky-tests",
+    "ci",
+    "cli"
+  ],
+  "author": "Maliplt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maliplt/whatsleft.git"
+  },
+  "homepage": "https://github.com/Maliplt/whatsleft#readme",
+  "bugs": {
+    "url": "https://github.com/Maliplt/whatsleft/issues"
+  }
+}
